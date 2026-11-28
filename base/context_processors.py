@@ -217,13 +217,17 @@ def white_labelling_company(request):
         except:
             company = hq
 
+        company_name = company.company if company else "XORA.studio"
+        if company_name.casefold() == "horilla":
+            company_name = "XORA.studio"
+
         return {
-            "white_label_company_name": company.company if company else "Horilla",
+            "white_label_company_name": company_name,
             "white_label_company": company,
         }
     else:
         return {
-            "white_label_company_name": "Horilla",
+            "white_label_company_name": "XORA.studio",
             "white_label_company": None,
         }
 
